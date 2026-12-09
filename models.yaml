@@ -1,0 +1,93 @@
+# Model registry for llm-eval-studio.
+#
+# - Local models run through llama.cpp's `llama-server` (path: LLAMA_SERVER_BIN).
+#   `gguf` may reference ${EVALSTUDIO_MODELS_DIR}. `size_mb` is the expected file size;
+#   a smaller file is treated as an incomplete download and the model shows as unavailable.
+# - API models are available only when their key env var is set.
+# - price_*_per_mtok are USD per million tokens. For API models these are CONFIG VALUES
+#   copied from the vendors' public price lists - check them before trusting cost figures.
+# - extra_body is merged into the chat-completions request (Qwen3: thinking off).
+
+models:
+  - id: mock-good
+    provider: mock
+    kind: mock
+    display_name: Mock (good, ~80% right)
+    mock_accuracy: 0.8
+
+  - id: mock-bad
+    provider: mock
+    kind: mock
+    display_name: Mock (bad, ~50% right)
+    mock_accuracy: 0.5
+
+  - id: qwen2.5-1.5b-q4
+    provider: llamacpp
+    kind: local
+    display_name: Qwen2.5 1.5B Instruct (Q4_K_M)
+    gguf: ${EVALSTUDIO_MODELS_DIR}/qwen2.5-1.5b-instruct-q4_k_m.gguf
+    size_mb: 1117
+    params_b: 1.5
+    quant: Q4_K_M
+
+  - id: gemma3-1b-q4
+    provider: llamacpp
+    kind: local
+    display_name: Gemma 3 1B IT (Q4_K_M)
+    gguf: ${EVALSTUDIO_MODELS_DIR}/gemma-3-1b-it-Q4_K_M.gguf
+    size_mb: 806
+    params_b: 1.0
+    quant: Q4_K_M
+
+  - id: llama3.2-3b-q4
+    provider: llamacpp
+    kind: local
+    display_name: Llama 3.2 3B Instruct (Q4_K_M)
+    gguf: ${EVALSTUDIO_MODELS_DIR}/Llama-3.2-3B-Instruct-Q4_K_M.gguf
+    size_mb: 2019
+    params_b: 3.2
+    quant: Q4_K_M
+
+  - id: qwen3-1.7b-q8
+    provider: llamacpp
+    kind: local
+    display_name: Qwen3 1.7B (Q8_0)
+    gguf: ${EVALSTUDIO_MODELS_DIR}/Qwen3-1.7B-Q8_0.gguf
+    size_mb: 1834
+    params_b: 1.7
+    quant: Q8_0
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+
+  - id: qwen3-4b-q4
+    provider: llamacpp
+    kind: local
+    display_name: Qwen3 4B (Q4_K_M, judge)
+    gguf: ${EVALSTUDIO_MODELS_DIR}/Qwen3-4B-Q4_K_M.gguf
+    size_mb: 2497
+    params_b: 4.0
+    quant: Q4_K_M
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+
+  # API models. Prices: CONFIG VALUES (USD per 1M tokens) - verify against the vendor price page.
+  - id: gpt-4.1-mini
+    provider: openai
+    kind: api
+    display_name: GPT-4.1 mini (OpenAI API)
+    api_model: gpt-4.1-mini
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    price_in_per_mtok: 0.40
+    price_out_per_mtok: 1.60
+
+  - id: claude-haiku-4-5
+    provider: anthropic
+    kind: api
+    display_name: Claude Haiku 4.5 (Anthropic API)
+    api_model: claude-haiku-4-5
+    api_key_env: ANTHROPIC_API_KEY
+    price_in_per_mtok: 1.00
+    price_out_per_mtok: 5.00

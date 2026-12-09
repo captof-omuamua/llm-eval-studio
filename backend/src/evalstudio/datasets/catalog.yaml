@@ -1,0 +1,27 @@
+datasets:
+  - id: gsm8k-100
+    name: GSM8K (first 100 test items)
+    description: >-
+      Grade-school math word problems. First 100 items of the GSM8K test split
+      (openai/gsm8k, MIT). Expected answer is the final number.
+    task_type: math_reasoning
+    default_scorers: [numeric_match]
+    file: gsm8k-100.jsonl
+
+  - id: banking77-10x8
+    name: Banking77 intents (10 classes x 8)
+    description: >-
+      Customer-service intent classification. 8 test examples for each of 10 Banking77 intents
+      (PolyAI/banking77, CC-BY-4.0), 80 items, shuffled with a fixed seed.
+    task_type: classification
+    default_scorers: [label_match]
+    file: banking77-10x8.jsonl
+
+  - id: gst-invoice-extract-50
+    name: Indian GST invoice extraction (synthetic, 50)
+    description: >-
+      Synthetic Indian GST invoice texts (seeded generator, varied layouts, OCR-style noise,
+      Indian digit grouping, CGST+SGST or IGST). Extract seven fields as JSON.
+    task_type: extraction
+    default_scorers: [json_valid, json_fields]
+    file: gst-invoice-extract-50.jsonl

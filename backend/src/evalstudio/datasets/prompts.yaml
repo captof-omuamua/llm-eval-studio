@@ -1,0 +1,118 @@
+prompts:
+  - id: gsm8k-direct-v1
+    dataset_id: gsm8k-100
+    version: 1
+    name: Direct answer
+    system: You are a careful math assistant.
+    template: |-
+      Solve the problem. Reply with only the final numeric answer and nothing else.
+
+      Question: {{question}}
+
+      Answer:
+    notes: Answer-only baseline, no reasoning. Expect weak accuracy on small models.
+
+  - id: gsm8k-cot-v2
+    dataset_id: gsm8k-100
+    version: 2
+    name: Step-by-step then ####
+    system: You are a careful math assistant.
+    template: |-
+      Solve the problem step by step. Keep the reasoning short. On the last line write the final
+      answer as a plain number (no units, no commas) in exactly this form:
+      #### <number>
+
+      Question: {{question}}
+    notes: Chain of thought with a machine-readable final line.
+
+  - id: intent-zeroshot-v1
+    dataset_id: banking77-10x8
+    version: 1
+    name: Zero-shot intent
+    system: You classify customer messages sent to a bank's support chat.
+    template: |-
+      Classify the message into exactly one of these intents:
+      {{labels}}
+
+      Reply with the intent name only.
+
+      Message: {{text}}
+      Intent:
+    notes: Label list only, no examples.
+
+  - id: intent-fewshot-v2
+    dataset_id: banking77-10x8
+    version: 2
+    name: Few-shot intent (1 per label)
+    system: You classify customer messages sent to a bank's support chat.
+    template: |-
+      Classify the message into exactly one of these intents:
+      {{labels}}
+
+      Reply with the intent name only. Examples:
+
+      Message: I am still waiting on my card?
+      Intent: card_arrival
+      Message: I can't use my card because it is not working.
+      Intent: card_not_working
+      Message: Has there been any activity on my card today?
+      Intent: lost_or_stolen_card
+      Message: Is it possible for me to change my PIN number?
+      Intent: change_pin
+      Message: I'm not sure why my card didn't work
+      Intent: declined_card_payment
+      Message: What is my money worth in other countries?
+      Intent: exchange_rate
+      Message: What is happening? I have tried to transfer money 5x already. Is the system down? This shouldnt be happening as this is a basic transfer.
+      Intent: failed_transfer
+      Message: i put in money for vacation and its not showing. i need that money today, how long will it take
+      Intent: pending_transfer
+      Message: I think my top-up has failed.
+      Intent: top_up_failed
+      Message: Why is there a charge when I took out money?
+      Intent: cash_withdrawal_charge
+
+      Message: {{text}}
+      Intent:
+    notes: One training-split example per label (PolyAI/banking77 train). Not in the test items.
+
+  - id: invoice-json-v1
+    dataset_id: gst-invoice-extract-50
+    version: 1
+    name: Plain instructions
+    system: You extract data from Indian GST invoices.
+    template: |-
+      Extract these fields from the invoice below and answer with a JSON object:
+      invoice_number, invoice_date, seller_gstin, buyer_gstin, taxable_value, total_tax, grand_total.
+
+      Invoice:
+      {{document}}
+    notes: Minimal instructions; no schema, no formatting rules.
+
+  - id: invoice-json-v2
+    dataset_id: gst-invoice-extract-50
+    version: 2
+    name: Schema + rules
+    system: You extract data from Indian GST invoices. Reply with JSON only, no prose, no code fences.
+    template: |-
+      Extract the fields below from the invoice text and return one JSON object with exactly these keys:
+
+      {
+        "invoice_number": string,
+        "invoice_date": string,   // YYYY-MM-DD
+        "seller_gstin": string,   // 15 characters, the seller / "sold by" GSTIN
+        "buyer_gstin": string,    // 15 characters, the buyer / "bill to" GSTIN
+        "taxable_value": number,  // total before tax
+        "total_tax": number,      // CGST + SGST, or IGST
+        "grand_total": number     // final amount payable
+      }
+
+      Rules:
+      - Dates in the text are day-first (dd/mm/yyyy, dd-mm-yyyy or "05-Mar-2026"); output YYYY-MM-DD.
+      - Amounts use Indian digit grouping (12,34,567.50). Output plain numbers without commas or currency symbols.
+      - The text may contain OCR errors in names and addresses; copy the invoice number and GSTINs exactly.
+      - total_tax is the sum of all tax lines (CGST + SGST, or IGST). Ignore any "round off" line for total_tax.
+
+      Invoice:
+      {{document}}
+    notes: Explicit schema and rules for dates, amounts and tax.

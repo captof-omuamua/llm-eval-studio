@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1634;
+  --color-navy: #1e3c6e;
+  --color-slate: #8294a8;
+  --color-sand: #ebae7f;
+  --color-ember: #e76c28;
+  --color-paper: #f6f3ee;
+  --color-line: #e1d8c7;
+  --color-navy-soft: #e4e9f2;
+  --color-ember-soft: #fbe6d8;
+  --color-sand-soft: #f8e8da;
+  --color-card: #fffdf9;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: "cv11", "ss03";
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #ece5d8 0px, #f4efe6 100px, #ece5d8 200px);
+  background-size: 200px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 4px;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.drawer-in {
+  animation: slide-in 140ms ease-out;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 1px;
+}

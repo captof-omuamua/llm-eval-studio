@@ -1,0 +1,989 @@
+{
+  "generated_at": "2026-12-07T15:33:06.241680+00:00",
+  "partial": false,
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "driver": "596.36",
+    "vram": "6144 MiB",
+    "gpu_power_limit": "[N/A]",
+    "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.0",
+    "llama_cpp": "version: 1.1.1-dev (build 13045, commit 330e9e899)"
+  },
+  "settings": {
+    "limit": null,
+    "concurrency": 4,
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "models": [
+      "qwen2.5-1.5b-q4",
+      "gemma3-1b-q4",
+      "llama3.2-3b-q4",
+      "qwen3-1.7b-q8"
+    ],
+    "datasets": [
+      "gsm8k-100",
+      "banking77-10x8",
+      "gst-invoice-extract-50"
+    ],
+    "judge": "qwen3-4b-q4"
+  },
+  "runs": [
+    {
+      "run_id": "ef42745b",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-direct-v1",
+      "model_id": "qwen2.5-1.5b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.13,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.13,
+            "pass_rate": 0.13
+          }
+        },
+        "latency_ms": {
+          "mean": 286.4,
+          "p50": 242.5,
+          "p95": 464.6
+        },
+        "tokens_in": 9891,
+        "tokens_out": 413,
+        "tokens_per_s": 49.2,
+        "cost_usd": 0.0,
+        "energy_wh": 0.12275,
+        "energy_cost_inr": 0.000982,
+        "wall_s": 8.39
+      }
+    },
+    {
+      "run_id": "bbd06e95",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-cot-v2",
+      "model_id": "qwen2.5-1.5b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.47,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.47,
+            "pass_rate": 0.47
+          }
+        },
+        "latency_ms": {
+          "mean": 2781.6,
+          "p50": 2232.1,
+          "p95": 6337.4
+        },
+        "tokens_in": 12291,
+        "tokens_out": 13803,
+        "tokens_per_s": 193.6,
+        "cost_usd": 0.0,
+        "energy_wh": 1.5176,
+        "energy_cost_inr": 0.012141,
+        "wall_s": 71.28
+      }
+    },
+    {
+      "run_id": "7fde0708",
+      "dataset_id": "banking77-10x8",
+      "prompt_id": "intent-zeroshot-v1",
+      "model_id": "qwen2.5-1.5b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 80,
+        "n_errors": 0,
+        "pass_rate": 0.825,
+        "scores": {
+          "label_match": {
+            "mean": 0.825,
+            "pass_rate": 0.825
+          }
+        },
+        "latency_ms": {
+          "mean": 350.9,
+          "p50": 315.7,
+          "p95": 494.1
+        },
+        "tokens_in": 8057,
+        "tokens_out": 338,
+        "tokens_per_s": 46.3,
+        "cost_usd": 0.0,
+        "energy_wh": 0.14226,
+        "energy_cost_inr": 0.001138,
+        "wall_s": 7.3
+      }
+    },
+    {
+      "run_id": "1cb528e2",
+      "dataset_id": "banking77-10x8",
+      "prompt_id": "intent-fewshot-v2",
+      "model_id": "qwen2.5-1.5b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 80,
+        "n_errors": 0,
+        "pass_rate": 0.925,
+        "scores": {
+          "label_match": {
+            "mean": 0.925,
+            "pass_rate": 0.925
+          }
+        },
+        "latency_ms": {
+          "mean": 359.2,
+          "p50": 338.2,
+          "p95": 493.9
+        },
+        "tokens_in": 25417,
+        "tokens_out": 378,
+        "tokens_per_s": 51.4,
+        "cost_usd": 0.0,
+        "energy_wh": 0.14716,
+        "energy_cost_inr": 0.001177,
+        "wall_s": 7.36
+      }
+    },
+    {
+      "run_id": "45af96ad",
+      "dataset_id": "gst-invoice-extract-50",
+      "prompt_id": "invoice-json-v1",
+      "model_id": "qwen2.5-1.5b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 50,
+        "n_errors": 0,
+        "pass_rate": 0.02,
+        "scores": {
+          "json_valid": {
+            "mean": 1.0,
+            "pass_rate": 1.0
+          },
+          "json_fields": {
+            "mean": 0.8286,
+            "pass_rate": 0.02
+          }
+        },
+        "latency_ms": {
+          "mean": 3486.3,
+          "p50": 3439.5,
+          "p95": 4126.2
+        },
+        "tokens_in": 18877,
+        "tokens_out": 6500,
+        "tokens_per_s": 143.1,
+        "cost_usd": 0.0,
+        "energy_wh": 0.99381,
+        "energy_cost_inr": 0.00795,
+        "wall_s": 45.44
+      }
+    },
+    {
+      "run_id": "fc1ef787",
+      "dataset_id": "gst-invoice-extract-50",
+      "prompt_id": "invoice-json-v2",
+      "model_id": "qwen2.5-1.5b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 50,
+        "n_errors": 0,
+        "pass_rate": 0.88,
+        "scores": {
+          "json_valid": {
+            "mean": 1.0,
+            "pass_rate": 1.0
+          },
+          "json_fields": {
+            "mean": 0.98,
+            "pass_rate": 0.88
+          }
+        },
+        "latency_ms": {
+          "mean": 3101.2,
+          "p50": 3097.5,
+          "p95": 3625.6
+        },
+        "tokens_in": 30277,
+        "tokens_out": 6156,
+        "tokens_per_s": 155.1,
+        "cost_usd": 0.0,
+        "energy_wh": 0.93343,
+        "energy_cost_inr": 0.007467,
+        "wall_s": 39.7
+      }
+    },
+    {
+      "run_id": "1bf94f91",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-cot-v2",
+      "model_id": "qwen2.5-1.5b-q4",
+      "judge_model_id": "qwen3-4b-q4",
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.46,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.46,
+            "pass_rate": 0.46
+          },
+          "llm_judge": {
+            "mean": 0.48,
+            "pass_rate": 0.48
+          }
+        },
+        "latency_ms": {
+          "mean": 3223.6,
+          "p50": 2687.6,
+          "p95": 6687.1
+        },
+        "tokens_in": 12291,
+        "tokens_out": 13984,
+        "tokens_per_s": 169.7,
+        "cost_usd": 0.0,
+        "energy_wh": 3.03913,
+        "energy_cost_inr": 0.024313,
+        "wall_s": 132.7,
+        "judge_cost_usd": 0.0,
+        "judge_agreement": {
+          "vs": "numeric_match",
+          "agree": 0.98,
+          "kappa": 0.9599,
+          "n": 100
+        }
+      }
+    },
+    {
+      "run_id": "31a67c5c",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-direct-v1",
+      "model_id": "gemma3-1b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.05,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.05,
+            "pass_rate": 0.05
+          }
+        },
+        "latency_ms": {
+          "mean": 459.6,
+          "p50": 364.0,
+          "p95": 756.8
+        },
+        "tokens_in": 9666,
+        "tokens_out": 590,
+        "tokens_per_s": 48.8,
+        "cost_usd": 0.0,
+        "energy_wh": 0.26651,
+        "energy_cost_inr": 0.002132,
+        "wall_s": 12.09
+      }
+    },
+    {
+      "run_id": "e6ee54d8",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-cot-v2",
+      "model_id": "gemma3-1b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.49,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.49,
+            "pass_rate": 0.49
+          }
+        },
+        "latency_ms": {
+          "mean": 4179.8,
+          "p50": 3596.5,
+          "p95": 10233.8
+        },
+        "tokens_in": 12066,
+        "tokens_out": 19198,
+        "tokens_per_s": 177.3,
+        "cost_usd": 0.0,
+        "energy_wh": 2.52565,
+        "energy_cost_inr": 0.020205,
+        "wall_s": 108.3
+      }
+    },
+    {
+      "run_id": "2d58f40a",
+      "dataset_id": "banking77-10x8",
+      "prompt_id": "intent-zeroshot-v1",
+      "model_id": "gemma3-1b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 80,
+        "n_errors": 0,
+        "pass_rate": 0.5,
+        "scores": {
+          "label_match": {
+            "mean": 0.5,
+            "pass_rate": 0.5
+          }
+        },
+        "latency_ms": {
+          "mean": 572.3,
+          "p50": 548.8,
+          "p95": 858.1
+        },
+        "tokens_in": 9195,
+        "tokens_out": 494,
+        "tokens_per_s": 42.6,
+        "cost_usd": 0.0,
+        "energy_wh": 0.27696,
+        "energy_cost_inr": 0.002216,
+        "wall_s": 11.59
+      }
+    },
+    {
+      "run_id": "0f77bd59",
+      "dataset_id": "banking77-10x8",
+      "prompt_id": "intent-fewshot-v2",
+      "model_id": "gemma3-1b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 80,
+        "n_errors": 0,
+        "pass_rate": 0.6875,
+        "scores": {
+          "label_match": {
+            "mean": 0.6875,
+            "pass_rate": 0.6875
+          }
+        },
+        "latency_ms": {
+          "mean": 675.3,
+          "p50": 630.1,
+          "p95": 1082.8
+        },
+        "tokens_in": 28180,
+        "tokens_out": 463,
+        "tokens_per_s": 33.9,
+        "cost_usd": 0.0,
+        "energy_wh": 0.33047,
+        "energy_cost_inr": 0.002644,
+        "wall_s": 13.64
+      }
+    },
+    {
+      "run_id": "36572885",
+      "dataset_id": "gst-invoice-extract-50",
+      "prompt_id": "invoice-json-v1",
+      "model_id": "gemma3-1b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 50,
+        "n_errors": 0,
+        "pass_rate": 0.02,
+        "scores": {
+          "json_valid": {
+            "mean": 1.0,
+            "pass_rate": 1.0
+          },
+          "json_fields": {
+            "mean": 0.6657,
+            "pass_rate": 0.02
+          }
+        },
+        "latency_ms": {
+          "mean": 3273.8,
+          "p50": 3215.7,
+          "p95": 3532.3
+        },
+        "tokens_in": 18949,
+        "tokens_out": 7236,
+        "tokens_per_s": 166.7,
+        "cost_usd": 0.0,
+        "energy_wh": 1.04475,
+        "energy_cost_inr": 0.008358,
+        "wall_s": 43.41
+      }
+    },
+    {
+      "run_id": "8f8e292c",
+      "dataset_id": "gst-invoice-extract-50",
+      "prompt_id": "invoice-json-v2",
+      "model_id": "gemma3-1b-q4",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 50,
+        "n_errors": 0,
+        "pass_rate": 0.04,
+        "scores": {
+          "json_valid": {
+            "mean": 1.0,
+            "pass_rate": 1.0
+          },
+          "json_fields": {
+            "mean": 0.7629,
+            "pass_rate": 0.04
+          }
+        },
+        "latency_ms": {
+          "mean": 3714.2,
+          "p50": 3666.9,
+          "p95": 4285.6
+        },
+        "tokens_in": 31449,
+        "tokens_out": 7068,
+        "tokens_per_s": 143.5,
+        "cost_usd": 0.0,
+        "energy_wh": 1.18606,
+        "energy_cost_inr": 0.009488,
+        "wall_s": 49.26
+      }
+    },
+    {
+      "run_id": "4015fd9d",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-cot-v2",
+      "model_id": "gemma3-1b-q4",
+      "judge_model_id": "qwen3-4b-q4",
+      "status": "failed",
+      "error": "ProviderError: llama-server exited with code 1 while loading qwen3-4b-q4; see C:\\pf\\llm-eval-studio\\backend\\logs\\llama-server.log",
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.45,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.45,
+            "pass_rate": 0.45
+          },
+          "llm_judge": {
+            "mean": 0.0,
+            "pass_rate": 0.0
+          }
+        },
+        "latency_ms": {
+          "mean": 4145.7,
+          "p50": 3512.8,
+          "p95": 10450.2
+        },
+        "tokens_in": 12066,
+        "tokens_out": 19327,
+        "tokens_per_s": 0.0,
+        "cost_usd": 0.0,
+        "energy_wh": null,
+        "energy_cost_inr": null,
+        "wall_s": 0.0
+      }
+    },
+    {
+      "run_id": "7fa0ca17",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-direct-v1",
+      "model_id": "llama3.2-3b-q4",
+      "judge_model_id": null,
+      "status": "failed",
+      "error": "ProviderError: llama-server exited with code 1 while loading llama3.2-3b-q4; see C:\\pf\\llm-eval-studio\\backend\\logs\\llama-server.log",
+      "limit": null,
+      "summary": {
+        "n": 0,
+        "n_errors": 0,
+        "pass_rate": 0.0,
+        "scores": {},
+        "latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_per_s": 0.0,
+        "cost_usd": 0,
+        "energy_wh": null,
+        "energy_cost_inr": null,
+        "wall_s": 0.0
+      }
+    },
+    {
+      "run_id": "75a3b620",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-cot-v2",
+      "model_id": "llama3.2-3b-q4",
+      "judge_model_id": null,
+      "status": "failed",
+      "error": "ProviderError: llama-server exited with code 1 while loading llama3.2-3b-q4; see C:\\pf\\llm-eval-studio\\backend\\logs\\llama-server.log",
+      "limit": null,
+      "summary": {
+        "n": 0,
+        "n_errors": 0,
+        "pass_rate": 0.0,
+        "scores": {},
+        "latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_per_s": 0.0,
+        "cost_usd": 0,
+        "energy_wh": null,
+        "energy_cost_inr": null,
+        "wall_s": 0.0
+      }
+    },
+    {
+      "run_id": "f1f1e274",
+      "dataset_id": "banking77-10x8",
+      "prompt_id": "intent-zeroshot-v1",
+      "model_id": "llama3.2-3b-q4",
+      "judge_model_id": null,
+      "status": "failed",
+      "error": "ProviderError: llama-server exited with code 1 while loading llama3.2-3b-q4; see C:\\pf\\llm-eval-studio\\backend\\logs\\llama-server.log",
+      "limit": null,
+      "summary": {
+        "n": 0,
+        "n_errors": 0,
+        "pass_rate": 0.0,
+        "scores": {},
+        "latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_per_s": 0.0,
+        "cost_usd": 0,
+        "energy_wh": null,
+        "energy_cost_inr": null,
+        "wall_s": 0.0
+      }
+    },
+    {
+      "run_id": "82a16d04",
+      "dataset_id": "banking77-10x8",
+      "prompt_id": "intent-fewshot-v2",
+      "model_id": "llama3.2-3b-q4",
+      "judge_model_id": null,
+      "status": "failed",
+      "error": "ProviderError: llama-server exited with code 1 while loading llama3.2-3b-q4; see C:\\pf\\llm-eval-studio\\backend\\logs\\llama-server.log",
+      "limit": null,
+      "summary": {
+        "n": 0,
+        "n_errors": 0,
+        "pass_rate": 0.0,
+        "scores": {},
+        "latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_per_s": 0.0,
+        "cost_usd": 0,
+        "energy_wh": null,
+        "energy_cost_inr": null,
+        "wall_s": 0.0
+      }
+    },
+    {
+      "run_id": "c6846ccf",
+      "dataset_id": "gst-invoice-extract-50",
+      "prompt_id": "invoice-json-v1",
+      "model_id": "llama3.2-3b-q4",
+      "judge_model_id": null,
+      "status": "failed",
+      "error": "ProviderError: llama-server exited with code 1 while loading llama3.2-3b-q4; see C:\\pf\\llm-eval-studio\\backend\\logs\\llama-server.log",
+      "limit": null,
+      "summary": {
+        "n": 0,
+        "n_errors": 0,
+        "pass_rate": 0.0,
+        "scores": {},
+        "latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_per_s": 0.0,
+        "cost_usd": 0,
+        "energy_wh": null,
+        "energy_cost_inr": null,
+        "wall_s": 0.0
+      }
+    },
+    {
+      "run_id": "f5cb4e5d",
+      "dataset_id": "gst-invoice-extract-50",
+      "prompt_id": "invoice-json-v2",
+      "model_id": "llama3.2-3b-q4",
+      "judge_model_id": null,
+      "status": "failed",
+      "error": "ProviderError: llama-server exited with code 1 while loading llama3.2-3b-q4; see C:\\pf\\llm-eval-studio\\backend\\logs\\llama-server.log",
+      "limit": null,
+      "summary": {
+        "n": 0,
+        "n_errors": 0,
+        "pass_rate": 0.0,
+        "scores": {},
+        "latency_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "tokens_in": 0,
+        "tokens_out": 0,
+        "tokens_per_s": 0.0,
+        "cost_usd": 0,
+        "energy_wh": null,
+        "energy_cost_inr": null,
+        "wall_s": 0.0
+      }
+    },
+    {
+      "run_id": "38348e95",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-cot-v2",
+      "model_id": "llama3.2-3b-q4",
+      "judge_model_id": "qwen3-4b-q4",
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.77,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.77,
+            "pass_rate": 0.77
+          },
+          "llm_judge": {
+            "mean": 0.78,
+            "pass_rate": 0.78
+          }
+        },
+        "latency_ms": {
+          "mean": 4055.7,
+          "p50": 3915.1,
+          "p95": 6989.0
+        },
+        "tokens_in": 14113,
+        "tokens_out": 14651,
+        "tokens_per_s": 142.8,
+        "cost_usd": 0.0,
+        "energy_wh": 50.55607,
+        "energy_cost_inr": 0.404449,
+        "wall_s": 3327.7,
+        "judge_cost_usd": 0.0,
+        "judge_agreement": {
+          "vs": "numeric_match",
+          "agree": 0.99,
+          "kappa": 0.9713,
+          "n": 100
+        }
+      }
+    },
+    {
+      "run_id": "18792819",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-direct-v1",
+      "model_id": "qwen3-1.7b-q8",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.77,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.77,
+            "pass_rate": 0.77
+          }
+        },
+        "latency_ms": {
+          "mean": 4027.9,
+          "p50": 3543.5,
+          "p95": 8970.3
+        },
+        "tokens_in": 10291,
+        "tokens_out": 15958,
+        "tokens_per_s": 153.0,
+        "cost_usd": 0.0,
+        "energy_wh": 2.72772,
+        "energy_cost_inr": 0.021822,
+        "wall_s": 104.3
+      }
+    },
+    {
+      "run_id": "dda063d2",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-cot-v2",
+      "model_id": "qwen3-1.7b-q8",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.74,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.74,
+            "pass_rate": 0.74
+          }
+        },
+        "latency_ms": {
+          "mean": 3135.7,
+          "p50": 2884.7,
+          "p95": 5168.8
+        },
+        "tokens_in": 12691,
+        "tokens_out": 12032,
+        "tokens_per_s": 152.2,
+        "cost_usd": 0.0,
+        "energy_wh": 2.0678,
+        "energy_cost_inr": 0.016542,
+        "wall_s": 79.06
+      }
+    },
+    {
+      "run_id": "f08cb970",
+      "dataset_id": "banking77-10x8",
+      "prompt_id": "intent-zeroshot-v1",
+      "model_id": "qwen3-1.7b-q8",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 80,
+        "n_errors": 0,
+        "pass_rate": 0.8375,
+        "scores": {
+          "label_match": {
+            "mean": 0.8375,
+            "pass_rate": 0.8375
+          }
+        },
+        "latency_ms": {
+          "mean": 296.9,
+          "p50": 287.9,
+          "p95": 422.0
+        },
+        "tokens_in": 8377,
+        "tokens_out": 333,
+        "tokens_per_s": 54.6,
+        "cost_usd": 0.0,
+        "energy_wh": 0.15135,
+        "energy_cost_inr": 0.001211,
+        "wall_s": 6.09
+      }
+    },
+    {
+      "run_id": "f870a61d",
+      "dataset_id": "banking77-10x8",
+      "prompt_id": "intent-fewshot-v2",
+      "model_id": "qwen3-1.7b-q8",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 80,
+        "n_errors": 0,
+        "pass_rate": 0.925,
+        "scores": {
+          "label_match": {
+            "mean": 0.925,
+            "pass_rate": 0.925
+          }
+        },
+        "latency_ms": {
+          "mean": 332.5,
+          "p50": 333.7,
+          "p95": 475.7
+        },
+        "tokens_in": 25737,
+        "tokens_out": 338,
+        "tokens_per_s": 49.7,
+        "cost_usd": 0.0,
+        "energy_wh": 0.16588,
+        "energy_cost_inr": 0.001327,
+        "wall_s": 6.8
+      }
+    },
+    {
+      "run_id": "f041c41b",
+      "dataset_id": "gst-invoice-extract-50",
+      "prompt_id": "invoice-json-v1",
+      "model_id": "qwen3-1.7b-q8",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 50,
+        "n_errors": 0,
+        "pass_rate": 0.0,
+        "scores": {
+          "json_valid": {
+            "mean": 1.0,
+            "pass_rate": 1.0
+          },
+          "json_fields": {
+            "mean": 0.7971,
+            "pass_rate": 0.0
+          }
+        },
+        "latency_ms": {
+          "mean": 3776.3,
+          "p50": 3715.4,
+          "p95": 4385.5
+        },
+        "tokens_in": 19077,
+        "tokens_out": 6486,
+        "tokens_per_s": 131.2,
+        "cost_usd": 0.0,
+        "energy_wh": 1.28804,
+        "energy_cost_inr": 0.010304,
+        "wall_s": 49.44
+      }
+    },
+    {
+      "run_id": "52d95a98",
+      "dataset_id": "gst-invoice-extract-50",
+      "prompt_id": "invoice-json-v2",
+      "model_id": "qwen3-1.7b-q8",
+      "judge_model_id": null,
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 50,
+        "n_errors": 0,
+        "pass_rate": 0.5,
+        "scores": {
+          "json_valid": {
+            "mean": 1.0,
+            "pass_rate": 1.0
+          },
+          "json_fields": {
+            "mean": 0.92,
+            "pass_rate": 0.5
+          }
+        },
+        "latency_ms": {
+          "mean": 3681.9,
+          "p50": 3701.0,
+          "p95": 4101.9
+        },
+        "tokens_in": 30477,
+        "tokens_out": 6107,
+        "tokens_per_s": 128.7,
+        "cost_usd": 0.0,
+        "energy_wh": 1.22623,
+        "energy_cost_inr": 0.00981,
+        "wall_s": 47.45
+      }
+    },
+    {
+      "run_id": "47ed36c9",
+      "dataset_id": "gsm8k-100",
+      "prompt_id": "gsm8k-cot-v2",
+      "model_id": "qwen3-1.7b-q8",
+      "judge_model_id": "qwen3-4b-q4",
+      "status": "done",
+      "error": null,
+      "limit": null,
+      "summary": {
+        "n": 100,
+        "n_errors": 0,
+        "pass_rate": 0.7,
+        "scores": {
+          "numeric_match": {
+            "mean": 0.7,
+            "pass_rate": 0.7
+          },
+          "llm_judge": {
+            "mean": 0.72,
+            "pass_rate": 0.72
+          }
+        },
+        "latency_ms": {
+          "mean": 2742.1,
+          "p50": 2561.3,
+          "p95": 5169.3
+        },
+        "tokens_in": 12691,
+        "tokens_out": 11770,
+        "tokens_per_s": 170.2,
+        "cost_usd": 0.0,
+        "energy_wh": 2.36324,
+        "energy_cost_inr": 0.018906,
+        "wall_s": 92.0,
+        "judge_cost_usd": 0.0,
+        "judge_agreement": {
+          "vs": "numeric_match",
+          "agree": 0.98,
+          "kappa": 0.9515,
+          "n": 100
+        }
+      }
+    }
+  ]
+}
